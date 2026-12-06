@@ -9,7 +9,7 @@
 **Python**
 
 ## Creación del entorno funcional de Snakemake
-Crear entorno a partir del environment.yml aplicando el siguiente cóodigo 
+Crear entorno a partir del environment.yml aplicando el siguiente código 
 
 ``` bash
 conda env create -p ./.venv -f environment.yml
