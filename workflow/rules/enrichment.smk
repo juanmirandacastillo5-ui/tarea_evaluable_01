@@ -18,3 +18,21 @@ rule enrich:
         ],
     script:
         "../scripts/enrich.py"
+
+#Creacion de los plots para cada analisis de enriquecimiento
+
+
+rule plot_enrichment:
+    input:
+        "results/enrichment/{library}_{direction}.tsv",
+    output:
+        "results/enrichment/{library}_{direction}.png",
+    log:
+        "logs/plot_enrichment_{library}_{direction}.log",
+    conda:
+        "../envs/python.yaml"
+    params:
+        top_terms=config["enrichment"]["top_terms"],
+        alpha=config["deseq2"]["alpha"],
+    script:
+        "../scripts/plot_enrichment.py"
