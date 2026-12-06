@@ -1,0 +1,27 @@
+configfile: "config/config.yml"
+
+
+include: "rules/common.smk"
+
+
+rule all:
+    input:
+        # Preparación de los Datos Crudos
+        expand("results/{subset}/samples.tsv", subset=SUBSETS),
+        # Análisis de Expresión Diferencial de Genes y Comprobación del Análisis
+        expand("results/{subset}/deseq2_all_results.tsv", subset=SUBSETS),
+        expand("results/{subset}/plot_dispersion.png", subset=SUBSETS),
+        # Tabla de Genes Diferencialmente Expresados
+        expand("results/{subset}/deseq2_de.tsv", subset=SUBSETS),
+        # Volcano plot y MA plot 
+        expand("results/{subset}/plot_volcano.png", subset=SUBSETS),
+        expand("results/{subset}/plot_ma.png", subset=SUBSETS),
+        # Enriquecimiento funcional de genes: tablas y figuras
+        expand("results/{subset}/enrichment/{library}_{direction}.tsv",
+               subset=SUBSETS, library=LIBRARIES, direction=DIRECTIONS),
+
+
+
+include: "rules/samples.smk"
+include: "rules/deseq2.smk"
+include: "rules/enrichment.smk"
