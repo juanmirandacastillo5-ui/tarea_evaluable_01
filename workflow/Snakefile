@@ -17,10 +17,10 @@ rule all:
         expand("results/{subset}/deseq/plot_volcano.png", subset=SUBSETS),
         expand("results/{subset}/deseq/plot_ma.png", subset=SUBSETS),
         # Enriquecimiento funcional de genes: tablas y figuras
-        expand("results/{subset}/enrichment/{database}_{direction}.tsv",
-               subset=SUBSETS, database=DATABASES, direction=DIRECTIONS),
-        expand("results/{subset}/enrichment/{database}_{direction}.tsv",
-                subset=SUBSETS, direction=DIRECTIONS, database=DATABASES)
+        expand("results/{subset}/enrichment/{library}_{direction}.tsv",
+               subset=SUBSETS, library=LIBRARIES, direction=DIRECTIONS),
+        expand("results/{subset}/enrichment/{library}_{direction}.tsv",
+                subset=SUBSETS, direction=DIRECTIONS, library=LIBRARIES)
 
 
 
