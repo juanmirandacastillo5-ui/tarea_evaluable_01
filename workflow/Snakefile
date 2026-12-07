@@ -1,29 +1,35 @@
 configfile: "config/config.yml"
 
-
 include: "rules/common.smk"
 
-
+##Primera regla a incluir rule all para que en el caso de que snakemake no se realiza pidiendo ningún archivo ejecute la primera regla
 rule all:
     input:
-        # Preparación de los Datos Crudos
-        expand("results/prepare_samples/samples.tsv"),
-        # Análisis de Expresión Diferencial de Genes y Comprobación del Análisis
-        expand("results/{subset}/deseq/deseq2_all_results.tsv", subset=SUBSETS),
-        expand("results/{subset}/deseq/plot_dispersion.png", subset=SUBSETS),
-        # Tabla de Genes Diferencialmente Expresados
-        expand("results/{subset}/deseq/deseq2_de.tsv", subset=SUBSETS),
-        # Volcano plot y MA plot 
-        expand("results/{subset}/deseq/plot_volcano.png", subset=SUBSETS),
-        expand("results/{subset}/deseq/plot_ma.png", subset=SUBSETS),
-        # Enriquecimiento funcional de genes: tablas y figuras
-        expand("results/{subset}/enrichment/{library}_{direction}.tsv",
-               subset=SUBSETS, library=LIBRARIES, direction=DIRECTIONS),
-        expand("results/{subset}/enrichment/{library}_{direction}.tsv",
-                subset=SUBSETS, direction=DIRECTIONS, library=LIBRARIES)
+        # Preparación de la cohorte completa
+        "results/prepare_samples/samples.tsv",
 
+        # Tablas de muestras de todas las submuestras
+        expand("results/{subset}/samples.tsv", subset=SUBSETS[1:],),
+
+        # DESeq2
+        expand("results/{subset}/deseq/deseq2_all_results.tsv", subset=SUBSETS,),
+        expand("results/{subset}/deseq/plot_dispersion.png", subset=SUBSETS,),
+        expand("results/{subset}/deseq/deseq2_de.tsv", subset=SUBSETS,),
+        expand("results/{subset}/deseq/plot_volcano.png", subset=SUBSETS,),
+        expand("results/{subset}/deseq/plot_ma.png", subset=SUBSETS,),
+
+        # Enriquecimiento tablas y figuras
+        expand("results/{subset}/enrichment/{library}_{direction}.tsv", 
+            subset=ENRICH_SUBSETS, library=LIBRARIES, direction=DIRECTIONS,),
+        expand("results/{subset}/enrichment/plot_{library}_{direction}.png",
+            subset=ENRICH_SUBSETS,library=LIBRARIES, direction=DIRECTIONS,),
+
+        # Agregación del Bloque C
+        "results/summary/n_de.tsv"
 
 
 include: "rules/samples.smk"
+include: "rules/subsampling.smk"
 include: "rules/deseq2.smk"
 include: "rules/enrichment.smk"
+
