@@ -7,19 +7,22 @@ import pandas as pd
 with open(snakemake.log[0], "w") as f:
     sys.stdout = sys.stderr = f
 
-#Definicion de las variables a partir de los comodines
+#Definicion de las variables desde comodines y parametros
 direction = snakemake.wildcards.direction
 library = snakemake.params.enrichr_library
 
-#Definicion del universo a partir del resultado del analisis deseq2, y de los genes diferencialmente expresados
+#Definicion del universo como lista a partir del resultado del analisis deseq2, tomando solo gene_id como string
 universe = pd.read_csv(snakemake.input.tested, sep="\t", usecols=["gene_id"])["gene_id"].astype(str).tolist()
+
+#Definicion de los genes diferencialmente expresados desde el resultado de deseq2
 de = pd.read_csv(snakemake.input.de, sep="\t", index_col="gene_id")
-#Creacion de la lista de genes
+
+#Creacion de la lista de genes diferencialmente expresados en una sola direccion
 genes = de.index[de["direction"] == direction].astype(str).tolist()
 
 #Crear mensaje de error cuando no hay genes diferencialmente expresados. Si no da error, realizar el enriquecimiento
 if not genes:
-    print("No DE genes in this direction: writing an empty table")
+    print("No hay genes diferencialmente expresados en esta direccion. Se creará una lista vacía")
     table = pd.DataFrame(columns=["Term", "Overlap", "P-value", "Adjusted P-value", "Genes"])
 else:
     enr = gp.enrichr(
@@ -31,6 +34,6 @@ else:
     )
     table = enr.results.sort_values("Adjusted P-value")
 
-#Crear la tabla de resultados como el output de la regla
+#Crear la tabla de resultados en el path del output de la regla
 table.to_csv(snakemake.output[0], sep="\t", index=False)
-print(f"Terms with adjusted p < 0.05: {(table['Adjusted P-value'] < 0.05).sum()}")
+print(f"Terminos con p-valor ajustado < 0.05: {(table['Adjusted P-value'] < 0.05).sum()}")

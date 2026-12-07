@@ -3,12 +3,13 @@
 
 rule enrich:
     input:
-        de="results/deseq2/de_genes.tsv",
-        tested="results/deseq2/results.tsv",
+        tested="results/{subset}/deseq/deseq2_all_results.tsv",
+        de="results/{subset}/deseq/deseq2_de.tsv",
+        
     output:
-        "results/enrichment/{library}_{direction}.tsv",
+        "results/{subset}/enrichment/{library}_{direction}.tsv",
     log:
-        "logs/enrich_{library}_{direction}.log",
+        "logs/{subset}/enrich_{library}_{direction}.log",
     retries: 3  
     conda:
         "../envs/gseapy.yaml"
@@ -24,11 +25,11 @@ rule enrich:
 
 rule plot_enrichment:
     input:
-        "results/enrichment/{library}_{direction}.tsv",
+        "results/{subset}/enrichment/{library}_{direction}.tsv",
     output:
-        "results/enrichment/{library}_{direction}.png",
+        "results/{subset}/enrichment/plot_{library}_{direction}.png",
     log:
-        "logs/plot_enrichment_{library}_{direction}.log",
+        "logs/{subset}/plot_{library}_{direction}.log",
     conda:
         "../envs/python.yaml"
     params:
