@@ -33,7 +33,7 @@ if found != {test, reference}:
 
 ##Comprobación de si existe algún valor ausente en cualquier celda de la tabla
 if table.isna().any().any():
-    raise ValueError("Hay valores NA en la metadata")
+    raise ValueError("Hay valores NA en el metadata")
 
 ##Construcción del TSV
 table.to_csv(snakemake.output[0], sep="\t")
