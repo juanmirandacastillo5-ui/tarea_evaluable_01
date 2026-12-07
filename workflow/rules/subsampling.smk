@@ -1,6 +1,5 @@
 ##Rules correspondientes al Bloque C; subsample y aggreagate_n_de
 
-
 rule subsample:
     input:
         counts=config["data"]["counts"],
@@ -15,3 +14,17 @@ rule subsample:
         design=config["design"],
     script:
         "../scripts/subsample.py"
+
+
+rule aggregate_n_de:
+    input:
+        expand("results/n{n}_s{seed}/deseq/deseq2_de.tsv", 
+            n=SIZES, seed=SEEDS,),
+    output:
+        "results/summary/n_de.tsv",
+    log:
+        "logs/summary/aggregate_n_de.log",
+    conda:
+        "../envs/python.yaml",
+    script:
+        "../scripts/aggregate_n_de.py"
