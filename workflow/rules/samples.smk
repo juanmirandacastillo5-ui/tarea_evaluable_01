@@ -5,12 +5,12 @@ rule samples:
         counts=config["data"]["counts"],
         metadata=config["data"]["metadata"],
     output:
-        "results/samples.tsv",
+        "results/prepare_samples/samples.tsv",
     log:
-        "logs/prepare_samples.log",
+        "logs/prepare_samples/samples.log",
     conda:
         "../envs/python.yaml"
     params:
         design=config["design"],
     script:
-        "../scripts/prepare_samples.py"
+        "../scripts/samples.py"
