@@ -69,7 +69,7 @@ rule plots:
     params:
         alpha=config["deseq2"]["alpha"],
         lfc_threshold=config["deseq2"]["lfc_threshold"],
-        top_n=config["deseq2"].get("top_n", 10),
+        top_n=config["plots"]["top_n"],
         design=config["design"],
     script:
         "../scripts/plots.py"
