@@ -34,6 +34,6 @@ rule plot_enrichment:
         "../envs/python.yaml"
     params:
         top_terms=config["enrichment"]["top_terms"],
-        alpha=config["deseq2"]["alpha"],
+        alpha=config["enrichment"]["alpha"],
     script:
         "../scripts/plot_enrichment.py"

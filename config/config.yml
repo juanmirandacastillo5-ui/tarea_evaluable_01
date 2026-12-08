@@ -28,5 +28,5 @@ enrichment:
     go_bp: "GO_Biological_Process_2026"
     reactome: "Reactome_Pathways_2024"
   subsets: ["full", "n3_s1"]  # análisis sobre los que se hace el enriquecimiento
-  top_term: 10
+  top_terms: 10
   alpha: 0.05
