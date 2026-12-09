@@ -1,3 +1,9 @@
+##Rutas de acceso a los datos
+data:
+  counts: "data/raw/counts.csv.gz"
+  metadata: "data/raw/metadata.csv.gz"
+
+
 design:
   condition_column: "site"
   test: "Primary_Solid_Tumor"
@@ -24,5 +30,5 @@ enrichment:
     go_bp: "GO_Biological_Process_2026"
     reactome: "Reactome_Pathways_2024"
   subsets: ["full", "n3_s1"]  # análisis sobre los que se hace el enriquecimiento
-  top_term: 10
+  top_terms: 10
   alpha: 0.05
