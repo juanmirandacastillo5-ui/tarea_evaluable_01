@@ -4,15 +4,15 @@ import gseapy as gp
 import pandas as pd
 
 #Guardando prints y mensajes en el log
-with open(snakemake.log[0], "w") as f:
-    sys.stdout = sys.stderr = f
+sys.stdout = sys.stderr = open(snakemake.log[0], "w")
 
 #Definicion de las variables desde comodines y parametros
 direction = snakemake.wildcards.direction
 library = snakemake.params.enrichr_library
 
 #Definicion del universo como lista a partir del resultado del analisis deseq2, tomando solo gene_id como string
-universe = pd.read_csv(snakemake.input.tested, sep="\t", usecols=["gene_id"])["gene_id"].astype(str).tolist()
+tested = pd.read_csv(snakemake.input.tested, sep="\t", usecols=["gene_id", "padj"])
+universe = tested.loc[tested["padj"].notna(), "gene_id"].astype(str).unique().tolist()
 
 #Definicion de los genes diferencialmente expresados desde el resultado de deseq2
 de = pd.read_csv(snakemake.input.de, sep="\t", index_col="gene_id")
