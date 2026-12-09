@@ -1,4 +1,5 @@
 #Importacion de paquetes
+
 import sys
 
 import matplotlib
@@ -8,53 +9,32 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-# Guardando prints y mensajes en el log (el fichero debe seguir abierto hasta el final)
+#Guardando prints y mensajes en el log
 sys.stdout = sys.stderr = open(snakemake.log[0], "w")
 
-df = pd.read_csv(snakemake.input[0], sep="\t")
-df["n"] = pd.to_numeric(df["n"], errors="coerce")
+#Obtencion de la tabla del analisis de enriquecimiento 
+table = pd.read_csv(snakemake.input[0], sep="\t")
 
-metric_specs = [
-    ("n_de", "Número de genes DE (|S|)"),
-    ("sensitivity", "Sensibilidad (|S ∩ F| / |F|)"),
-    ("fdp", "FDP ((|S| - |S ∩ F|) / |S|)"),
-    ("jaccard", "Índice de Jaccard (|S ∩ F| / |S ∪ F|)"),
-    ("spearman_lfc", "Correlación de Spearman (log2FC)"),
-]
+#Obtencion de la tabla con los genes mas enriquecidos (numero de valores segun top_terms)
+top = table[table["Adjusted P-value"] < snakemake.params.alpha].head(snakemake.params.top_terms)
 
-fig, axes = plt.subplots(2, 3, figsize=(14, 8), constrained_layout=True)
-axes_flat = axes.flatten()
+#Creacion del plot
+fig, ax = plt.subplots(figsize=(9, 5))
 
-for ax, (col, title) in zip(axes_flat, metric_specs):
-    df[col] = pd.to_numeric(df[col], errors="coerce")
-    grouped = (
-        df.groupby("n", as_index=False)[col]
-        .agg(
-            mean="mean",
-            std=lambda x: np.nanstd(x, ddof=1) if x.notna().sum() > 1 else np.nan,
-        )
-        .sort_values("n")
-    )
+#Mensaje de error si no hay genes enriquecidos. Si los hay, se dibuja el grafico
+if top.empty:
+    ax.text(0.5, 0.5, "Sin genes enriquecidos", ha="center", va="center")
+    ax.axis("off")
+else:
+    #Eliminacion de las etiquetas de la base de datos (GO o Reactome)
+    labels = top["Term"].str.replace(r"\s*\(GO:\d+\)|\s*R-HSA-\d+", "", regex=True).tolist()
+    #Genes mas importantes quedan arriba del grafico, rojo los sobreexpresados, azul los reprimidos
+    ax.barh(labels[::-1], -np.log10(top["Adjusted P-value"]).tolist()[::-1], color="firebrick" if snakemake.wildcards.direction == "up" else "steelblue")
+    ax.set_xlabel("-log10(p-valor ajustado)")
+ax.set_title(f"{snakemake.wildcards.subset}_{snakemake.wildcards.library} - {snakemake.wildcards.direction}")
+fig.tight_layout()
 
-    ax.errorbar(
-        grouped["n"],
-        grouped["mean"],
-        yerr=grouped["std"],
-        fmt="-o",
-        capsize=4,
-        linewidth=1.8,
-        markersize=6,
-    )
-    ax.set_title(title)
-    ax.set_xlabel("Réplicas por grupo (n)")
-    ax.set_ylabel(col)
-    ax.set_xticks(grouped["n"].dropna().astype(int).tolist())
-    ax.grid(True, linestyle="--", alpha=0.4)
-
-# Ocultar sexto panel sobrante
-axes_flat[-1].axis("off")
-
-# Guardar figura en el path del output
+#Guardar figura en el path del output
 fig.savefig(snakemake.output[0], dpi=150)
 plt.close(fig)
-print(f"Gráfico guardado en {snakemake.output[0]}")
+print(f"Genes representados: {len(top)}")

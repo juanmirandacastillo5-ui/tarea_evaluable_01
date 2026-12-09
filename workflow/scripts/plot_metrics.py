@@ -1,14 +1,14 @@
 import sys
 
+import matplotlib
+
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-#Guardando prints y mensajes en el log
-with open(snakemake.log[0], "w") as f:
-    sys.stdout = sys.stderr = f
-
-
+# Guardando prints y mensajes en el log (el fichero debe seguir abierto hasta el final)
+sys.stdout = sys.stderr = open(snakemake.log[0], "w")
 
 df = pd.read_csv(snakemake.input[0], sep="\t")
 df["n"] = pd.to_numeric(df["n"], errors="coerce")
@@ -50,10 +50,10 @@ for ax, (col, title) in zip(axes_flat, metric_specs):
     ax.set_xticks(grouped["n"].dropna().astype(int).tolist())
     ax.grid(True, linestyle="--", alpha=0.4)
 
-# Ocultar sexto panel sobrante 
+# Ocultar sexto panel sobrante
 axes_flat[-1].axis("off")
 
-#Guardar figura en el path del output
+# Guardar figura en el path del output
 fig.savefig(snakemake.output[0], dpi=150)
 plt.close(fig)
 print(f"Gráfico guardado en {snakemake.output[0]}")
