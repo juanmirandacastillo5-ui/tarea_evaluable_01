@@ -1,7 +1,3 @@
-data:
-  counts: "data/raw/counts.csv.gz"
-  metadata: "data/raw/metadata.csv.gz"
-
 design:
   condition_column: "site"
   test: "Primary_Solid_Tumor"
