@@ -39,5 +39,3 @@ include: "rules/deseq2.smk"
 include: "rules/enrichment.smk"
 include: "rules/metrics.smk"
 include: "rules/exectime_vs_n.smk"
-include: "rules/collect.smk"
-
