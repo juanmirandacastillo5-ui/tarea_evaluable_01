@@ -24,12 +24,20 @@ rule all:
         expand("results/{subset}/enrichment/plot_{library}_{direction}.png",
             subset=ENRICH_SUBSETS,library=LIBRARIES, direction=DIRECTIONS,),
 
-        # Agregación del Bloque C
+        ##Agregación del Bloque C
         "results/summary/n_de.tsv"
+
+        ##Agregación del Bloque D
+        "results/summary/metrics.tsv",
+        "results/summary/metrics.png",
+        "results/summary/benchmark_time.png"
 
 
 include: "rules/samples.smk"
 include: "rules/subsampling.smk"
 include: "rules/deseq2.smk"
 include: "rules/enrichment.smk"
+include: "rules/metrics.smk"
+include: "rules/exectime_vs_n.smk"
+include: "rules/collect.smk"
 
