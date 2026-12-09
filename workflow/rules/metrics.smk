@@ -2,8 +2,8 @@
 
 rule metrics:
     input:
-        de="results/{subset}/deseq/deseq2_de.tsv",
-        tested="results/{subset}/deseq/deseq2_all_results.tsv", 
+        de=expand("results/{subset}/deseq/deseq2_de.tsv", subset=SUBSETS)
+        tested=expand("results/{subset}/deseq/deseq2_all_results.tsv", subset=SUBSETS) 
     output:
         "results/summary/metrics.tsv",
     log:
