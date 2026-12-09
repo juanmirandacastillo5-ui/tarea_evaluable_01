@@ -30,7 +30,7 @@ rule all:
         ##Agregación del Bloque D
         "results/summary/metrics.tsv",
         "results/summary/metrics.png",
-        "results/summary/exectime_vs_n.tsv",
+        "results/summary/exectime.tsv",
         "results/summary/exectime_vs_n.png",
 
 
