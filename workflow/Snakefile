@@ -30,7 +30,8 @@ rule all:
         ##Agregación del Bloque D
         "results/summary/metrics.tsv",
         "results/summary/metrics.png",
-        "results/summary/benchmark_time.png",
+        "results/summary/exectime_vs_n.tsv",
+        "results/summary/exectime_vs_n.png",
 
 
 include: "rules/samples.smk"
@@ -39,3 +40,7 @@ include: "rules/deseq2.smk"
 include: "rules/enrichment.smk"
 include: "rules/metrics.smk"
 include: "rules/exectime_vs_n.smk"
+<<<<<<< HEAD
+=======
+
+>>>>>>> feature/tests
