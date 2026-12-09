@@ -25,12 +25,12 @@ rule all:
             subset=ENRICH_SUBSETS,library=LIBRARIES, direction=DIRECTIONS,),
 
         ##Agregación del Bloque C
-        "results/summary/n_de.tsv"
+        "results/summary/n_de.tsv",
 
         ##Agregación del Bloque D
         "results/summary/metrics.tsv",
         "results/summary/metrics.png",
-        "results/summary/benchmark_time.png"
+        "results/summary/benchmark_time.png",
 
 
 include: "rules/samples.smk"
