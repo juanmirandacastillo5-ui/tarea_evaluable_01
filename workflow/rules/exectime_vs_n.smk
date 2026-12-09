@@ -1,21 +1,17 @@
 rule exectime:
     input:
         expand(
-            "benchmarks/{subset}/deseq2_fit.tsv",
-            subset=config["subsampling"]["sizes"]
-        )
+            "benchmarks/n{n}_s{seed}/deseq2_fit.tsv", n=SIZES, seed=SEEDS)
         
     output:
-        "results/{subset}/deseq/plot_exectime_vs_n.png",
+        plot="results/summary/exectime_vs_n.png",
+        table="results/summary/exectime.tsv",
     
     log:
-        "logs/{subset}/exectime.log",  
+        "logs/summary/exectime.log",  
     
     conda:
         "../envs/python.yaml"
-    
-    params:
-        n=config["subsampling"]["sizes"],
     
     script:
         "../scripts/exectime_plot.py"
