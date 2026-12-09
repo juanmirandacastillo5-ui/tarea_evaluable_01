@@ -1,19 +1,19 @@
-##Rules correspondientes al Bloque C; subsample y aggreagate_n_de
+##Rules correspondientes al Bloque C; subsampling y aggreagate_n_de
 
-rule subsample:
+rule subsampling:
     input:
         counts=config["data"]["counts"],
         metadata=config["data"]["metadata"],
     output:
         samples="results/n{n}_s{seed}/samples.tsv",
     log:
-        "logs/n{n}_s{seed}/subsample.log",
+        "logs/n{n}_s{seed}/subsampling.log",
     conda:
         "../envs/python.yaml",
     params:
         design=config["design"],
     script:
-        "../scripts/subsample.py"
+        "../scripts/subsampling.py"
 
 
 rule aggregate_n_de:
