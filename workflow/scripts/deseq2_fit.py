@@ -72,14 +72,14 @@ design = "~ " + " + ".join([condition_column] + covariates)
 print(f"Diseno: {design}")
 
 print("[3/4] Ajustando DESeq2 y guardando grafica de dispersion...")
-dds = DeseqDataSet(counts=counts_df_dds, metadata=samples, design=design)
+dds = DeseqDataSet(counts=counts_df_dds, metadata=samples, design=design, n_cpus=snakemake.threads)
 dds.deseq2()
 # La grafica se queda en esta regla: necesita el objeto dds, que no se guarda
 dds.plot_dispersions(save_path=dispersion_path)
 plt.close("all")
 
 print("[4/4] Calculando el contraste y guardando resultados...")
-stats = DeseqStats(dds, contrast=[condition_column, condition_test, condition_ref], alpha=alpha)
+stats = DeseqStats(dds, contrast=[condition_column, condition_test, condition_ref], alpha=alpha, n_cpus=snakemake.threads)
 stats.summary()
 results = stats.results_df.copy()
 
