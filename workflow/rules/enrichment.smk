@@ -17,6 +17,7 @@ rule enrich:
         enrichr_library=lambda wildcards: config["enrichment"]["libraries"][
             wildcards.library
         ],
+        alpha=config["enrichment"]["alpha"],
     script:
         "../scripts/enrich.py"
 
