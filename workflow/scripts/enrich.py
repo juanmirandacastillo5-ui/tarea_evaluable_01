@@ -9,6 +9,7 @@ sys.stdout = sys.stderr = open(snakemake.log[0], "w")
 #Definicion de las variables desde comodines y parametros
 direction = snakemake.wildcards.direction
 library = snakemake.params.enrichr_library
+alpha = snakemake.params.alpha
 
 #Definicion del universo como lista a partir del resultado del analisis deseq2, tomando solo gene_id como string
 tested = pd.read_csv(snakemake.input.tested, sep="\t", usecols=["gene_id", "padj"])
@@ -36,4 +37,4 @@ else:
 
 #Crear la tabla de resultados en el path del output de la regla
 table.to_csv(snakemake.output[0], sep="\t", index=False)
-print(f"Terminos con p-valor ajustado < 0.05: {(table['Adjusted P-value'] < 0.05).sum()}")
+print(f"Terminos con p-valor ajustado < {alpha}: {(table['Adjusted P-value'] < alpha).sum()}")
