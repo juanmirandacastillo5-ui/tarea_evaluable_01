@@ -29,10 +29,10 @@ top_down = down_df.sort_values("log2FoldChange", ascending=True).head(top_n)
 
 fig, axs = plt.subplots(1, 2, figsize=(10, 4))
 axs[0].barh(y=top_down["gene_id"], width=top_down["log2FoldChange"], color="#53A3FF")
-axs[0].set_title("Down (Tumor < Normal)")
+axs[0].set_title(f"Down ({condition_test} < {condition_ref})")
 axs[0].set_xlabel("log2FoldChange")
 axs[1].barh(y=top_up["gene_id"], width=top_up["log2FoldChange"], color="#FC694C")
-axs[1].set_title("Up (Tumor > Normal)")
+axs[1].set_title(f"Up ({condition_test} > {condition_ref})")
 axs[1].set_xlabel("log2FoldChange")
 fig.suptitle(
     f"Top {top_n} Down- and Up-regulated Genes: {condition_test} vs. {condition_ref}",
