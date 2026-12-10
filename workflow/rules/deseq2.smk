@@ -19,6 +19,7 @@ rule deseq2_fit:
         "logs/{subset}/deseq2_fit.log",
     benchmark:
         "benchmarks/{subset}/deseq2_fit.tsv"
+    threads: 1
     conda:
         "../envs/pydeseq2.yaml"
     params:
