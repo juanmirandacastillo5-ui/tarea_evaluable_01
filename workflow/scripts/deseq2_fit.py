@@ -37,6 +37,21 @@ samples[condition_column] = pd.Categorical(
     ordered=False,
 )
 
+# Estrategia para la covariable (placa) segun el tamano del grupo mas pequeno de ESTE analisis
+n_group = int(samples[condition_column].value_counts().min())
+strategy = design_cfg["plate_strategy"]
+if strategy == "keep":
+    pass
+elif strategy == "drop_small_n":
+    if n_group < design_cfg["plate_min_n"]:
+        print(f"n por grupo = {n_group} < plate_min_n = {design_cfg['plate_min_n']}: se quitan las covariables {covariates}")
+        covariates = []
+else:
+    raise ValueError(f"plate_strategy desconocida: {strategy!r} (usar 'keep' o 'drop_small_n')")
+
+for cov in covariates:
+    samples[cov] = samples[cov].astype("category")
+
 # Quedarse solo con las muestras de samples.tsv (full o submuestra), en su orden
 counts_df = counts_df.loc[:, samples.index]
 assert list(counts_df.columns) == list(samples.index)
@@ -45,7 +60,7 @@ print(f"Matriz de conteos: {counts_df.shape[0]} genes x {counts_df.shape[1]} mue
 print("[2/4] Filtrando genes de baja cuenta...")
 # Filtro recalculado para este analisis: >= min_count lecturas en tantas
 # muestras como tenga el grupo mas pequeno
-min_samples = int(samples[condition_column].value_counts().min())
+min_samples = n_group
 assert min_samples > 0, f"Algun grupo de '{condition_column}' no tiene muestras"
 keep = (counts_df >= min_count).sum(axis=1) >= min_samples
 counts_df_filtered = counts_df.loc[keep, :]
