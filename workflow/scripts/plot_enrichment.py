@@ -29,7 +29,7 @@ else:
     #Eliminacion de las etiquetas de la base de datos (GO o Reactome)
     labels = top["Term"].str.replace(r"\s*\(GO:\d+\)|\s*R-HSA-\d+", "", regex=True).tolist()
     #Genes mas importantes quedan arriba del grafico, rojo los sobreexpresados, azul los reprimidos
-    ax.barh(labels[::-1], -np.log10(top["Adjusted P-value"]).tolist()[::-1], color="firebrick" if snakemake.wildcards.direction == "up" else "steelblue")
+    ax.barh(labels[::-1], (-np.log10(top["Adjusted P-value"])).tolist()[::-1], color="firebrick" if snakemake.wildcards.direction == "up" else "steelblue")
     ax.set_xlabel("-log10(p-valor ajustado)")
 ax.set_title(f"{snakemake.wildcards.subset}_{snakemake.wildcards.library} - {snakemake.wildcards.direction}")
 fig.tight_layout()
