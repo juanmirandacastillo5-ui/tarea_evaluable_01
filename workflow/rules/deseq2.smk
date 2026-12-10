@@ -54,7 +54,7 @@ rule de_tables:
 
 
 # Figuras: top N, volcano y MA
-rule plots:
+rule plots_deseq:
     input:
         results="results/{subset}/deseq/deseq2_all_results.tsv",
         de="results/{subset}/deseq/deseq2_de.tsv",
@@ -72,4 +72,4 @@ rule plots:
         top_n=config["plots"]["top_n"],
         design=config["design"],
     script:
-        "../scripts/plots.py"
+        "../scripts/plots_deseq.py"
