@@ -9,7 +9,8 @@ design:
   test: "Primary_Solid_Tumor"
   reference: "Solid_Tissue_Normal"
   covariates: ["plate"]
-  # plate_strategy: se añadirá en el bloque C
+  plate_strategy: "drop_small_n"  # "keep": siempre con covariables | "drop_small_n": sin covariables si n por grupo < plate_min_n
+  plate_min_n: 5                  # solo se usa con drop_small_n
 
 filter:
   min_count: 10  # lecturas mínimas; nº mínimo de muestras = tamaño del grupo pequeño (se calcula en el script)
