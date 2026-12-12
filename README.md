@@ -105,6 +105,13 @@ Todo lo que genera el flujo queda en `results/`, `logs/` y `benchmarks/`.
 - **Errores.** Si algo falla, el flujo se detiene y el motivo queda en `logs/`.
 
 ## Contribuciones
+
+Todos los participantes han contribuido a:
+- Las tomas de decisiones mencionadas anteriormente.
+- La depuración del código.
+- Corrección de errores silenciosos.
+- La redacción del informe.
+
 **Marco Antonio Sánchez Villodres (Marco Sanchez)**
 
 
@@ -112,6 +119,10 @@ Todo lo que genera el flujo queda en `results/`, `logs/` y `benchmarks/`.
 
 
 **Juan Miranda Castillo (juanmirandacastillo5-ui; Juan Miranda)**
+- Creación de la estructura del proyecto.
+- Redacción del README.md.
+- Creación de las 3 reglas de DEseq2 (Bloque A): deseq2_fit, de_tables y plots_deseq. Así como sus scripts y entornos correspondientes.
+- Creación de la regla exectime y su script correspondiente, para el análisis del rendimiento (Bloque D).
 
 ## Referencias
 
