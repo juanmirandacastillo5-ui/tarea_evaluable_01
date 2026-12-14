@@ -14,11 +14,11 @@ df = pd.read_csv(snakemake.input[0], sep="\t")
 df["n"] = pd.to_numeric(df["n"], errors="coerce")
 
 metric_specs = [
-    ("n_de", "Número de genes DE (|S|)"),
-    ("sensitivity", "Sensibilidad (|S ∩ F| / |F|)"),
-    ("fdp", "FDP ((|S| - |S ∩ F|) / |S|)"),
-    ("jaccard", "Índice de Jaccard (|S ∩ F| / |S ∪ F|)"),
-    ("spearman_lfc", "Correlación de Spearman (log2FC)"),
+    ("n_de", "Number of DE genes"),
+    ("sensitivity", "Sensitivity"),
+    ("fdp", "FDP"),
+    ("jaccard", "Jaccard index"),
+    ("spearman_lfc", "Spearman correlation (log2FC)"),
 ]
 
 fig, axes = plt.subplots(2, 3, figsize=(14, 8), constrained_layout=True)
@@ -45,7 +45,7 @@ for ax, (col, title) in zip(axes_flat, metric_specs):
         markersize=6,
     )
     ax.set_title(title)
-    ax.set_xlabel("Réplicas por grupo (n)")
+    ax.set_xlabel("Replicates by group (n)")
     ax.set_ylabel(col)
     ax.set_xticks(grouped["n"].dropna().astype(int).tolist())
     ax.grid(True, linestyle="--", alpha=0.4)
