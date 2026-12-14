@@ -38,9 +38,9 @@ ax.errorbar(
     fmt="-o", capsize=4, linewidth=1.8, label="media ± desv. típica", zorder=3,
 )
 ax.set_xticks(summary["n"].tolist())
-ax.set_xlabel("Número de muestras por grupo (n)")
-ax.set_ylabel("Tiempo de ejecución de DESeq2 (s)")
-ax.set_title("Tiempo de ejecución frente al tamaño de muestra")
+ax.set_xlabel("Sample size per group (n)")
+ax.set_ylabel("DESeq2 execution time(s)")
+ax.set_title("Execution time vs sample size")
 ax.grid(True, alpha=0.3)
 ax.legend()
 fig.tight_layout()
