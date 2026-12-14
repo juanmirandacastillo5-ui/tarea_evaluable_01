@@ -113,10 +113,13 @@ Todos los participantes han contribuido a:
 - La redacción del informe.
 
 **Marco Antonio Sánchez Villodres (Marco Sanchez)**
-
+-Creación de la regla samples.smk y script samples.py (Bloque A)
+-Creación de la regla subsampling.smk y de los sripts de aggregate_n_de.py y de subsampling.py (Bloque C)
+-Creación de la regla common.smk, Snakefile y config.yaml.
+-Diseño de los envs utilizaods por cada regla.
+-Creación del .gitignore.
 
 **Álvaro Cintado Chaves (Alvaro Cintado; alvarocintado19-dev)**
--Creación de la regla samples.smk y script samples.py (Bloque A)
 -Creación de las reglas enrichment y plot_enrichment en enrichment.smk y sus correspondientes scripts. Creación del entorno gseapy.yaml (Bloque B)
 -Creación de las reglas metrics y plot_metrics en metrics.smk y sus correspondientes scripts (Bloque D)
 
